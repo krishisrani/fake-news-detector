@@ -1,0 +1,190 @@
+/* Standard Student Project CSS */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 3px solid #0056b3;
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #0056b3;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #0056b3;
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-auth a {
+    text-decoration: none;
+    padding: 8px 15px;
+    border: 1px solid #0056b3;
+    border-radius: 4px;
+    color: #0056b3;
+}
+
+.nav-auth a.btn-nav-filled {
+    background-color: #0056b3;
+    color: white;
+}
+
+/* Main Layout */
+main {
+    padding-bottom: 50px;
+    min-height: 60vh;
+}
+
+/* Cards & Sections */
+.card, .section {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    border: 1px solid #dee2e6;
+}
+
+.text-center { text-align: center; }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #0056b3;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+}
+.btn:hover {
+    background-color: #004494;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.form-control, .news-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.news-textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+/* Results */
+.result-box {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 4px;
+    border-left: 5px solid #ccc;
+}
+.result-fake { background-color: #fdf3f2; border-left-color: #d9534f; }
+.result-real { background-color: #f4fcf8; border-left-color: #5cb85c; }
+.result-fake h3 { color: #d9534f; margin-top: 0; }
+.result-real h3 { color: #5cb85c; margin-top: 0; }
+
+.hidden { display: none !important; }
+
+/* Flash Messages */
+.flash-container {
+    margin-bottom: 20px;
+}
+.flash {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+.flash-success { background: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; }
+.flash-error { background: #f2dede; color: #a94442; border: 1px solid #ebccd1; }
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+table th, table td {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+table th {
+    background-color: #f8f9fa;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 3px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+.badge-fake { background-color: #d9534f; }
+.badge-real { background-color: #5cb85c; }
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #343a40;
+    color: #f8f9fa;
+    border-top: 1px solid #212529;
+}

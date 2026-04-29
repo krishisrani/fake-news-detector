@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Detector - Fake News Detector{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-top: 0;">News Content Analyzer</h2>
+    <p>Paste the news text below to verify if it is real or fake.</p>
+    
+    <div class="form-group">
+        <textarea id="news-input" class="news-textarea" placeholder="Paste full news article or headline here..."></textarea>
+    </div>
+    
+    <div style="display: flex; gap: 10px;">
+        <button id="btn-analyze" class="btn" onclick="analyzeNews()">Analyze Content</button>
+        <button class="btn" style="background-color: #6c757d; border: none;" onclick="clearInput()">Clear</button>
+    </div>
+    
+    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+        <p style="margin-top:0; font-size: 14px; color: #666;">Use a sample to test the system:</p>
+        <button onclick="loadSample('real')" style="padding: 6px 12px; cursor: pointer; border: 1px solid #bbb; background: #fff; border-radius: 4px;">Real News Sample</button>
+        <button onclick="loadSample('fake')" style="padding: 6px 12px; cursor: pointer; border: 1px solid #bbb; background: #fff; border-radius: 4px; margin-left: 10px;">Fake News Sample</button>
+    </div>
+</div>
+
+<div id="result-card" class="result-box hidden">
+    <h3 id="result-label">Result</h3>
+    <p><strong>Confidence:</strong> <span id="confidence-value"></span></p>
+    <p style="margin-bottom: 0;"><strong>Analysis:</strong> <span id="explanation-text"></span></p>
+</div>
+
+<div id="error-card" class="result-box hidden" style="border-left-color: #f0ad4e; background-color: #fcf8e3;">
+    <h3 style="color: #f0ad4e; margin-top: 0;">Notice</h3>
+    <p id="error-text" style="margin-bottom: 0;"></p>
+</div>
+{% endblock %}

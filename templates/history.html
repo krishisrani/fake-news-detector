@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}History - Fake News Detector{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-top: 0;">Prediction History</h2>
+    <p>A record of everything analyzed by the user.</p>
+
+    {% if predictions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Verdict</th>
+                <th>Confidence</th>
+                <th>Text Snippet</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pred in predictions %}
+            <tr>
+                <td style="white-space: nowrap;">{{ pred.created_at.strftime('%Y-%m-%d %H:%M') if pred.created_at else 'N/A' }}</td>
+                <td>
+                    {% if pred.prediction == 'Fake News' %}
+                        <span class="badge badge-fake">Fake</span>
+                    {% else %}
+                        <span class="badge badge-real">Real</span>
+                    {% endif %}
+                </td>
+                <td>{{ "%.1f"|format(pred.confidence * 100) }}%</td>
+                <td>{{ pred.news_text[:120] }}...</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="padding: 20px; background-color: #f8f9fa; border: 1px solid #ddd; text-align: center; border-radius: 4px;">
+        <p style="color: #666; margin: 0;">No history available. Go to the detector to analyze some news!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

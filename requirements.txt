@@ -1,0 +1,7 @@
+flask>=3.0
+mysql-connector-python>=8.2
+scikit-learn>=1.6
+pandas>=2.2
+numpy>=2.0
+nltk>=3.9
+werkzeug>=3.0

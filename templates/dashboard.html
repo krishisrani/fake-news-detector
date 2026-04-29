@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Fake News Detector{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-top: 0;">System Dashboard</h2>
+    <p>Overview of the detection system activity.</p>
+
+    <div style="display: flex; gap: 20px; margin-bottom: 30px; margin-top: 20px;">
+        <div class="card text-center" style="flex: 1; margin: 0; padding: 15px; border-top: 4px solid #0056b3;">
+            <h3 style="margin-top: 0; font-size: 16px; color: #555;">Total Analyzed</h3>
+            <p style="font-size: 28px; font-weight: bold; margin: 10px 0;">{{ stats.total }}</p>
+        </div>
+        <div class="card text-center" style="flex: 1; margin: 0; padding: 15px; border-top: 4px solid #5cb85c;">
+            <h3 style="margin-top: 0; font-size: 16px; color: #555;">Real News</h3>
+            <p style="font-size: 28px; font-weight: bold; margin: 10px 0; color: #5cb85c;">{{ stats.real }}</p>
+            <small style="color: #666;">{{ stats.real_percent }}% of total</small>
+        </div>
+        <div class="card text-center" style="flex: 1; margin: 0; padding: 15px; border-top: 4px solid #d9534f;">
+            <h3 style="margin-top: 0; font-size: 16px; color: #555;">Fake News</h3>
+            <p style="font-size: 28px; font-weight: bold; margin: 10px 0; color: #d9534f;">{{ stats.fake }}</p>
+            <small style="color: #666;">{{ stats.fake_percent }}% of total</small>
+        </div>
+    </div>
+
+    <h3>Recent Activity</h3>
+    {% if stats.recent %}
+    <table>
+        <thead>
+            <tr>
+                <th>Verdict</th>
+                <th>Confidence</th>
+                <th>News Snippet</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pred in stats.recent %}
+            <tr>
+                <td style="width: 80px;">
+                    {% if pred.prediction == 'Fake News' %}
+                        <span class="badge badge-fake">Fake</span>
+                    {% else %}
+                        <span class="badge badge-real">Real</span>
+                    {% endif %}
+                </td>
+                <td style="width: 100px;">{{ "%.1f"|format(pred.confidence * 100) }}%</td>
+                <td>{{ pred.news_text[:100] }}...</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color: #666;">No recent activity found. The system is ready.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Login - Fake News Detector{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 40px auto; padding: 30px;">
+    <h2 style="margin-top: 0; text-align: center;">Account Login</h2>
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Login</button>
+    </form>
+    <p class="text-center" style="margin-top: 20px; font-size: 14px;">
+        Don't have an account? <a href="{{ url_for('register') }}" style="color: #0056b3;">Register here</a>
+    </p>
+</div>
+{% endblock %}

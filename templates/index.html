@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Home - Fake News Detector{% endblock %}
+
+{% block content %}
+<div class="card text-center" style="padding: 60px 20px;">
+    <h1 style="color: #0056b3; margin-top: 0;">Fake News Detector</h1>
+    <p style="font-size: 18px; color: #555; max-width: 600px; margin: 0 auto;">Verify the authenticity of any news article using Machine Learning.</p>
+    <br><br>
+    <a href="{{ url_for('detect') }}" class="btn" style="font-size: 18px; padding: 15px 30px;">Open Detector</a>
+</div>
+
+<div class="card">
+    <h2>Project Overview</h2>
+    <p>This application predicts whether a news article is Real or Fake using Natural Language Processing (NLP).</p>
+    
+    <h3>How it works:</h3>
+    <ol>
+        <li>Copy and paste a news article into the detector box.</li>
+        <li>The Flask backend performs text preprocessing (removing stop words, lemmatization).</li>
+        <li>The text is transformed using a TF-IDF vectorizer.</li>
+        <li>A Logistic Regression model analyzes it to predict the outcome.</li>
+        <li>The system displays the prediction, confidence score, and a short explanation.</li>
+    </ol>
+
+    <h3>Technologies Used:</h3>
+    <ul>
+        <li><strong>Frontend:</strong> Standard HTML, CSS, JavaScript</li>
+        <li><strong>Backend:</strong> Python with Flask Framework</li>
+        <li><strong>Machine Learning:</strong> Scikit-Learn, NLTK</li>
+        <li><strong>Database:</strong> MySQL</li>
+    </ul>
+</div>
+{% endblock %}
